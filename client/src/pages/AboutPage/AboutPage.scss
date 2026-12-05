@@ -62,6 +62,50 @@
         width: 50%;
       }
     }
+    .person-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: var(--surface-card);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition:
+        background-color 150ms var(--ease-out),
+        border-color 150ms var(--ease-out),
+        transform 150ms var(--ease-out);
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+      .person-link-arrow {
+        width: 14px;
+        height: 14px;
+        transition: transform 150ms var(--ease-out);
+      }
+      &:hover,
+      &:focus-visible {
+        background: var(--surface-elevated);
+        border-color: var(--text-tertiary);
+        .person-link-arrow {
+          transform: translate(2px, -2px);
+        }
+      }
+      &:active {
+        transform: scale(0.97);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        &,
+        .person-link-arrow {
+          transition: none;
+        }
+      }
+    }
     p {
       font-size: 18px;
       text-align: center;
