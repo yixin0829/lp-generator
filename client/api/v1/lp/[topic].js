@@ -1,3 +1,5 @@
+import { clientIpHeaders } from "../../_clientIp.js";
+
 export const maxDuration = 60;
 
 // The errors a page request can meet here carry a `code` like the backend's, so
@@ -42,7 +44,7 @@ export default async function handler(req, res) {
       `${backendBaseUrl}/v1/lp/${encodeURIComponent(topic)}`,
       {
         method: "GET",
-        headers: { "X-API-Key": backendApiKey },
+        headers: { "X-API-Key": backendApiKey, ...clientIpHeaders(req.headers) },
       },
     );
 

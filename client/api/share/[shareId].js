@@ -1,3 +1,5 @@
+import { clientIpHeaders } from "../_clientIp.js";
+
 export const config = { runtime: "edge" };
 
 function errorPage(status) {
@@ -14,7 +16,7 @@ export default async function handler(request) {
   if (!backendBaseUrl || !backendApiKey) return new Response(errorPage(503), { status: 503, headers: robotsHeaders });
 
   try {
-    const upstream = await fetch(`${backendBaseUrl}/v1/shares/${encodeURIComponent(decodeURIComponent(shareId))}`, { headers: { "X-API-Key": backendApiKey } });
+    const upstream = await fetch(`${backendBaseUrl}/v1/shares/${encodeURIComponent(decodeURIComponent(shareId))}`, { headers: { "X-API-Key": backendApiKey, ...clientIpHeaders(request.headers) } });
     if (!upstream.ok) {
       const status = upstream.status === 404 ? 404 : 503;
       return new Response(errorPage(status), { status, headers: robotsHeaders });
