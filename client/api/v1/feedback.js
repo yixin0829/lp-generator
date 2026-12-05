@@ -1,3 +1,5 @@
+import { clientIpHeaders } from "../_clientIp.js";
+
 export const config = { runtime: "edge" };
 
 export default async function handler(request) {
@@ -24,6 +26,7 @@ export default async function handler(request) {
       headers: {
         "Content-Type": "application/json",
         "X-API-Key": backendApiKey,
+        ...clientIpHeaders(request.headers),
       },
       body,
     });

@@ -1,3 +1,5 @@
+import { clientIpHeaders } from "../_clientIp.js";
+
 export const config = { runtime: "edge" };
 
 export default async function handler(request) {
@@ -20,7 +22,7 @@ export default async function handler(request) {
   try {
     const upstream = await fetch(`${backendBaseUrl}/v1/stats`, {
       method: "GET",
-      headers: { "X-API-Key": backendApiKey },
+      headers: { "X-API-Key": backendApiKey, ...clientIpHeaders(request.headers) },
     });
 
     const body = await upstream.text();
